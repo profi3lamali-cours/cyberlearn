@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>تعلم الأمن السيبراني بالطريقة الصحيحة</title>
+<meta name="description" content="دليل تفاعلي شامل لتعلم الأمن السيبراني من الصفر حتى الاحتراف" />
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0A0F1C" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="الأمن السيبراني" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-badge">🛡️</div>
+  <div class="splash-title">تعلم الأمن السيبراني بالطريقة الصحيحة</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;">@prof.i3lam_ali</div>
+  <div class="splash-dots"><span></span><span></span><span></span></div>
+</div>
+
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const splash = document.getElementById("splash");
+      splash.classList.add("hide");
+      setTimeout(() => splash.remove(), 550);
+    }, 500);
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js").catch(() => {});
+    }
+  });
+</script>
+</body>
+</html>
